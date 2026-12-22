@@ -82,6 +82,7 @@ def PR_AUC(Z, preZ):
     IMatrix= torch.eye(Z.shape[0], device= "cpu")
     A= torch.tensor(continious_to_sparcity(Z.cpu().detach().numpy(), links))+IMatrix
     y_true = A.cpu().numpy().flatten()
+    preZ = preZ + IMatrix
     y_pred = preZ.cpu().numpy().flatten()
     # Calculate false positive rate, true positive rate, and thresholds
     precision, recall, _  = precision_recall_curve(y_true, y_pred, pos_label= 1)
